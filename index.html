@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rich Ayala · Visualización 3D</title>
+<meta name="description" content="Portafolio de visualización 3D: stands, BTL y experiencias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  CÓMO USARLA
+  1. Sube esta carpeta tal cual a GitHub Pages o Cloudflare Pages.
+  2. Crea estas carpetas junto a index.html y suelta tus archivos:
+       assets/renders/   imágenes (jpg, png, webp)
+       assets/videos/    animaciones (mp4)
+       assets/models/    modelos (.glb o .gltf)
+  3. Edita SOLO el bloque SITE de más abajo: nombre, correo, enlaces y la lista de archivos.
+-->
+<style>
+:root{--bg:#E6E9EE;--paper:#F6F7F9;--ink:#15171C;--blue:#2B44FF;--head:'Syne','Arial Black',system-ui,sans-serif;--body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--body);color:var(--ink);font-size:1.06rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2{font-family:var(--head);font-weight:800;letter-spacing:-.035em;line-height:.88}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1rem,3vw,2.5rem);color:#fff;mix-blend-mode:difference;font-weight:500}
+nav .links{display:flex;gap:clamp(.9rem,2.5vw,2rem)}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* Hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(120% 85% at 50% 105%,#fff 0%,#DDE0E6 55%,#C7CCD6 100%)}
+.hero h1{position:absolute;z-index:1;font-size:clamp(4.2rem,17vw,16rem);pointer-events:none}
+.hero h1.a{left:clamp(1rem,3vw,2.5rem);top:11vh}
+.hero h1.b{right:clamp(1rem,3vw,2.5rem);bottom:7vh}
+.w{display:block;overflow:hidden;padding:.06em .04em}
+.w span{display:block}
+.hero model-viewer{position:absolute;inset:0;z-index:2;width:100%;height:100%;--poster-color:transparent;background:transparent}
+.hero .sub{position:absolute;z-index:3;left:clamp(1rem,3vw,2.5rem);bottom:7vh;max-width:21rem;font-weight:500}
+.hero .sub small{display:block;margin-top:.5rem;font-weight:400;opacity:.65;font-size:.9rem}
+
+/* Secciones oscuras */
+.dark{background:var(--ink);color:var(--paper)}
+.sec-title{font-size:clamp(3rem,9vw,8rem)}
+
+/* Renders: galería horizontal */
+#renders{position:relative;overflow:hidden}
+.rwrap{height:100svh;display:flex;flex-direction:column;justify-content:center;gap:2.2rem}
+.rhead{padding:0 clamp(1rem,3vw,2.5rem);display:flex;justify-content:space-between;align-items:end;gap:2rem}
+.rhead p{max-width:24rem;opacity:.7}
+.track{display:flex;gap:1.2rem;padding:0 clamp(1rem,3vw,2.5rem);width:max-content;will-change:transform}
+.card{position:relative;flex:none;width:min(62vw,880px);height:58svh;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#2a2f3d,#1b1e27)}
+.card img,.card video{width:100%;height:100%;object-fit:cover;display:block}
+.card figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.1rem 1rem;background:linear-gradient(transparent,rgba(0,0,0,.72));font-weight:500}
+.card figcaption span{display:block;font-weight:400;font-size:.9rem;opacity:.75}
+.vacio::before{content:"Aquí va tu archivo";position:absolute;top:1rem;left:1.1rem;font-size:.85rem;opacity:.5}
+.prog{margin:0 clamp(1rem,3vw,2.5rem);height:2px;background:rgba(255,255,255,.18)}
+.prog i{display:block;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;background:#7C8CFF}
+
+/* Animaciones */
+#animaciones{padding:clamp(5rem,12vw,10rem) clamp(1rem,3vw,2.5rem)}
+#animaciones header{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:clamp(2rem,5vw,4rem)}
+#animaciones header p{max-width:24rem;opacity:.7}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.vgrid .card{width:auto;height:auto;aspect-ratio:16/9}
+.vgrid .card:nth-child(3n+1){grid-column:1/-1}
+
+/* Modelos */
+#modelos{padding:clamp(5rem,12vw,10rem) clamp(1rem,3vw,2.5rem)}
+#modelos header{margin-bottom:clamp(2rem,5vw,4rem);display:flex;justify-content:space-between;align-items:end;gap:2rem}
+#modelos header p{max-width:24rem;opacity:.7}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:1.2rem}
+.mcard{background:linear-gradient(160deg,#fff,#D7DBE3);border-radius:6px;overflow:hidden}
+.mcard model-viewer{width:100%;height:clamp(300px,36vw,460px);--poster-color:transparent}
+.mcard div{padding:.9rem 1.1rem 1.1rem;font-weight:500}
+.mcard div span{display:block;font-weight:400;font-size:.9rem;opacity:.65}
+
+/* Contacto */
+#contacto{background:var(--blue);color:#fff;padding:clamp(5rem,12vw,10rem) clamp(1rem,3vw,2.5rem) 2.5rem}
+#contacto h2{font-size:clamp(2.6rem,9vw,8.5rem);max-width:15ch}
+#contacto .mail{display:inline-block;margin-top:2.2rem;font-family:var(--head);font-weight:700;font-size:clamp(1.3rem,3.4vw,2.6rem);letter-spacing:-.02em}
+#contacto ul{list-style:none;display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:clamp(3rem,8vw,7rem);font-weight:500}
+
+@media (max-width:799px){
+  .rwrap{height:auto;padding:5rem 0 3rem}
+  .rhead,#animaciones header,#modelos header{flex-direction:column;align-items:start;gap:1rem}
+  .track{width:auto;flex-direction:column}
+  .card{width:100%;height:auto;aspect-ratio:4/3}
+  .prog{display:none}
+  .vgrid{grid-template-columns:1fr}
+  .hero .sub{bottom:auto;top:46vh}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#inicio" id="logo">Rich Ayala</a>
+  <div class="links"><a href="#renders">Renders</a><a href="#animaciones">Animaciones</a><a href="#modelos">Modelos 3D</a><a href="#contacto">Contacto</a></div>
+</nav>
+
+<section class="hero" id="inicio">
+  <h1 class="a"><span class="w"><span>Rich</span></span></h1>
+  <h1 class="b"><span class="w"><span>Ayala</span></span></h1>
+  <model-viewer id="hero-mv" camera-controls disable-zoom interaction-prompt="none" touch-action="pan-y" shadow-intensity="1.1" exposure="1.05" camera-orbit="0deg 80deg auto" alt="Modelo 3D destacado"></model-viewer>
+  <p class="sub">Visualización 3D para stands, BTL y experiencias.<small>Desplázate y el modelo gira. También puedes arrastrarlo.</small></p>
+</section>
+
+<section class="dark" id="renders">
+  <div class="rwrap">
+    <div class="rhead"><h2 class="sec-title">Renders</h2><p>Stands, activaciones y espacios, vistos desde el ángulo que mejor los cuenta.</p></div>
+    <div class="track" id="track"></div>
+    <div class="prog"><i></i></div>
+  </div>
+</section>
+
+<section class="dark" id="animaciones">
+  <header><h2 class="sec-title">Animaciones</h2><p>Recorridos y piezas en movimiento. Se reproducen solas al llegar a ellas.</p></header>
+  <div class="vgrid" id="vgrid"></div>
+</section>
+
+<section id="modelos">
+  <header><h2 class="sec-title">Modelos 3D</h2><p>Gíralos, acércalos y míralos por dentro. En el celular, algunos se pueden ver en tu espacio con realidad aumentada.</p></header>
+  <div class="mgrid" id="mgrid"></div>
+</section>
+
+<section id="contacto">
+  <h2>¿Tienes un stand o una activación en mente?</h2>
+  <a class="mail" id="mail" href="#"></a>
+  <ul id="redes"></ul>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+<script>
+/* ============ EDITA SOLO ESTE BLOQUE ============ */
+const SITE = {
+  correo: 'tu@correo.com',
+  redes: [
+    { t: 'Behance', u: '#' },
+    { t: 'LinkedIn', u: '#' },
+    { t: 'Instagram', u: '#' }
+  ],
+  // Modelo grande de la portada. Los de ejemplo vienen de internet; cámbialos por los tuyos, p. ej. 'assets/models/mi-stand.glb'
+  hero: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb',
+  renders: [
+    { t: 'Stand 9×6 m', d: 'Vista general', src: 'assets/renders/render-01.jpg' },
+    { t: 'Activación BTL', d: 'Ambiente nocturno', src: 'assets/renders/render-02.jpg' },
+    { t: 'Experiencia inmersiva', d: 'Detalle de iluminación', src: 'assets/renders/render-03.jpg' },
+    { t: 'Materiales y acabados', d: 'Acercamiento', src: 'assets/renders/render-04.jpg' }
+  ],
+  animaciones: [
+    { t: 'Recorrido del stand', d: 'Cinema 4D + Redshift', src: 'assets/videos/animacion-01.mp4', poster: '' },
+    { t: 'Montaje paso a paso', d: 'Animación 3D', src: 'assets/videos/animacion-02.mp4', poster: '' },
+    { t: 'Motion de marca', d: 'Motion graphics', src: 'assets/videos/animacion-03.mp4', poster: '' }
+  ],
+  modelos: [
+    { t: 'Modelo de ejemplo 1', d: 'Reemplázalo por tu .glb o .gltf', src: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb' },
+    { t: 'Modelo animado de ejemplo', d: 'Los .glb con animación se reproducen solos', src: 'https://modelviewer.dev/shared-assets/models/RobotExpressive.glb', anim: true }
+  ]
+};
+/* ================================================== */
+
+const $ = s => document.querySelector(s);
+const make = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+const caption = x => `<figcaption>${x.t}<span>${x.d || ''}</span></figcaption>`;
+
+// Contenido
+$('#hero-mv').setAttribute('src', SITE.hero);
+$('#mail').textContent = SITE.correo;
+$('#mail').href = 'mailto:' + SITE.correo;
+SITE.redes.forEach(r => { const li = make('li'); li.innerHTML = `<a href="${r.u}" target="_blank" rel="noopener">${r.t}</a>`; $('#redes').append(li); });
+
+SITE.renders.forEach(x => {
+  const f = make('figure', 'card', `<img src="${x.src}" alt="${x.t}" loading="lazy">${caption(x)}`);
+  f.querySelector('img').addEventListener('error', e => { e.target.remove(); f.classList.add('vacio'); });
+  $('#track').append(f);
+});
+
+const videos = [];
+SITE.animaciones.forEach(x => {
+  const f = make('figure', 'card', `<video muted loop playsinline preload="metadata" src="${x.src}" ${x.poster ? `poster="${x.poster}"` : ''}></video>${caption(x)}`);
+  const v = f.querySelector('video');
+  v.addEventListener('error', () => { v.remove(); f.classList.add('vacio'); });
+  videos.push(v); $('#vgrid').append(f);
+});
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .45 });
+videos.forEach(v => io.observe(v));
+
+SITE.modelos.forEach(x => {
+  const c = make('div', 'mcard', `<model-viewer src="${x.src}" alt="${x.t}" camera-controls auto-rotate ${x.anim ? 'autoplay' : ''} ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" touch-action="pan-y" loading="lazy"></model-viewer><div>${x.t}<span>${x.d}</span></div>`);
+  $('#mgrid').append(c);
+});
+
+// Movimiento
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!reduce) {
+  const lenis = new Lenis({ lerp: .1 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.startsWith('#')) { e.preventDefault(); lenis.scrollTo(id); }
+  }));
+
+  // Entrada de la portada (el único momento animado por sí solo)
+  gsap.from('.hero .w span', { yPercent: 105, duration: 1.2, ease: 'power4.out', stagger: .15 });
+  gsap.from('.hero .sub', { opacity: 0, y: 16, duration: 1, delay: .7 });
+
+  // El modelo de la portada gira con el scroll
+  const mv = $('#hero-mv');
+  ScrollTrigger.create({
+    trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true,
+    onUpdate: s => mv.setAttribute('camera-orbit', `${s.progress * 320}deg ${80 - s.progress * 20}deg auto`)
+  });
+
+  // Galería horizontal de renders (solo en pantallas anchas)
+  gsap.matchMedia().add('(min-width: 800px)', () => {
+    const track = $('#track');
+    const dist = () => track.scrollWidth - innerWidth + 40;
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#renders', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true } })
+      .to(track, { x: () => -dist() }, 0)
+      .to('.prog i', { scaleX: 1 }, 0);
+  });
+}
+</script>
+</body>
+</html>
